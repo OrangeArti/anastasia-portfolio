@@ -1,21 +1,12 @@
 "use client";
 
-import Image from "next/image";
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { motion } from "motion/react";
 import { MaskedLine } from "./Reveal";
 import type { Dictionary } from "@/lib/dictionaries";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Hero({ dict }: { dict: Dictionary }) {
-  const figRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: figRef,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
-
   return (
     <section className="mx-auto max-w-[1500px] px-5 pt-28 md:px-10 md:pt-40">
       <motion.p
@@ -34,7 +25,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
         </MaskedLine>
       </h1>
 
-      <div className="mt-10 flex flex-col gap-8 md:mt-14 md:flex-row md:items-end md:justify-between">
+      <div className="mt-10 flex flex-col gap-8 border-b border-line pb-12 md:mt-14 md:flex-row md:items-end md:justify-between md:pb-20">
         <motion.p
           className="max-w-md text-sm leading-relaxed text-ink-soft md:text-base"
           initial={{ opacity: 0, y: 16 }}
@@ -52,26 +43,6 @@ export function Hero({ dict }: { dict: Dictionary }) {
           ↓ {dict.hero.scroll}
         </motion.span>
       </div>
-
-      <motion.figure
-        ref={figRef}
-        className="mt-12 overflow-hidden md:mt-16"
-        initial={{ clipPath: "inset(0 0 100% 0)" }}
-        animate={{ clipPath: "inset(0 0 0% 0)" }}
-        transition={{ duration: 1.3, delay: 0.5, ease }}
-      >
-        <motion.div style={{ y }} className="scale-[1.12]">
-          <Image
-            src="/projects/hully/cover.jpg"
-            alt="Hully — Schnitt"
-            width={2200}
-            height={1196}
-            priority
-            sizes="(max-width: 768px) 100vw, 1420px"
-            className="h-auto w-full"
-          />
-        </motion.div>
-      </motion.figure>
     </section>
   );
 }
