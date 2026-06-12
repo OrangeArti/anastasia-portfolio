@@ -1,0 +1,79 @@
+import type { Metadata, Viewport } from "next";
+import { Archivo, Instrument_Serif, IBM_Plex_Mono } from "next/font/google";
+import { notFound } from "next/navigation";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { getDictionary, langs } from "@/lib/dictionaries";
+import type { Lang } from "@/lib/projects";
+import "../globals.css";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+});
+
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+});
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return langs.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: Lang }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const isDe = lang === "de";
+  return {
+    metadataBase: new URL("https://anastasia-portfolio.vercel.app"),
+    title: {
+      default: "Anastasia Prozorovska — Architektur-Portfolio",
+      template: "%s — Anastasia Prozorovska",
+    },
+    description: isDe
+      ? "Architektur-Portfolio von Anastasia Prozorovska. Fünf ausgewählte Projekte, entworfen an der TU Wien, 2022–2026."
+      : "Architecture portfolio of Anastasia Prozorovska. Five selected projects designed at TU Wien, 2022–2026.",
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: "#f6f4ef",
+};
+
+export default async function RootLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+  if (!langs.includes(lang as Lang)) notFound();
+  const dict = getDictionary(lang as Lang);
+
+  return (
+    <html lang={lang}>
+      <body
+        className={`${archivo.variable} ${instrument.variable} ${plexMono.variable} antialiased`}
+      >
+        <Header lang={lang as Lang} dict={dict} />
+        <main>{children}</main>
+        <Footer dict={dict} />
+      </body>
+    </html>
+  );
+}
