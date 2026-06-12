@@ -14,7 +14,7 @@ export function ProjectIndex({
   projects: Project[];
 }) {
   return (
-    <section id="projekte" className="mx-auto max-w-[1500px] scroll-mt-24 px-5 pt-24 md:px-10 md:pt-40">
+    <section id="projekte" className="mx-auto max-w-[1500px] scroll-mt-24 px-5 pt-14 md:px-10 md:pt-20">
       <Reveal>
         <div className="flex items-baseline justify-between border-b border-line pb-4">
           <h2 className="meta">{dict.index.label}</h2>

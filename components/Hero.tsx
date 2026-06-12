@@ -25,7 +25,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
         </MaskedLine>
       </h1>
 
-      <div className="mt-10 flex flex-col gap-8 border-b border-line pb-12 md:mt-14 md:flex-row md:items-end md:justify-between md:pb-20">
+      <div className="mt-10 flex flex-col gap-8 md:mt-14 md:flex-row md:items-end md:justify-between">
         <motion.p
           className="max-w-md text-sm leading-relaxed text-ink-soft md:text-base"
           initial={{ opacity: 0, y: 16 }}

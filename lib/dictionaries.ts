@@ -15,7 +15,7 @@ export const dictionaries = {
       meta: "5 Projekte · Wien · 2022–2026",
       scroll: "Scrollen",
     },
-    index: { label: "Index — Projekte", view: "Projekt ansehen" },
+    index: { label: "Projekte", view: "Projekt ansehen" },
     project: {
       location: "Ort",
       program: "Programm",
@@ -46,7 +46,7 @@ export const dictionaries = {
       meta: "5 Projects · Vienna · 2022–2026",
       scroll: "Scroll",
     },
-    index: { label: "Index — Projects", view: "View project" },
+    index: { label: "Projects", view: "View project" },
     project: {
       location: "Location",
       program: "Programme",
