@@ -207,7 +207,7 @@ export const projects: Project[] = [
     year: "2021",
     location: { de: "Handelskai, Wien", en: "Handelskai, Vienna" },
     program: { de: "Wohnbau am Donauufer", en: "Housing on the Danube bank" },
-    cover: { src: "/projects/bruecke/cover.jpg", width: 1355, height: 1500 },
+    cover: { src: "/projects/bruecke/cover.jpg", width: 1355, height: 925 },
     coverAlt: {
       de: "Axonometrie des Wohnbaus am Donauufer",
       en: "Axonometric view of the housing block on the Danube bank",
