@@ -5,14 +5,32 @@ export const langs: Lang[] = ["de", "en"];
 export const dictionaries = {
   de: {
     name: "Anastasia Prozorovska",
+    seo: {
+      title: "Anastasia Prozorovska — Architektur-Portfolio",
+      template: "%s — Anastasia Prozorovska",
+      description:
+        "Architektur-Portfolio von Anastasia Prozorovska. Sieben ausgewählte Projekte, entworfen an der TU Wien, 2020–2026.",
+      keywords: [
+        "Architektur-Portfolio",
+        "Anastasia Prozorovska",
+        "Architektin Wien",
+        "TU Wien Architektur",
+        "Bauen im Bestand",
+        "Umbau",
+        "Studienprojekte Architektur",
+      ],
+      ogAlt: "Architektur-Portfolio von Anastasia Prozorovska",
+      jobTitle: "Architektin",
+      locale: "de_AT",
+    },
     nav: { projects: "Projekte", contact: "Kontakt" },
     hero: {
       kicker: "Architektur-Portfolio",
       line1: "Anastasia",
       line2: "Prozorovska",
       blurb:
-        "Fünf ausgewählte Projekte zwischen Schutzbau und Stadtbaustein — entworfen an der TU Wien, 2022–2026.",
-      meta: "5 Projekte · Wien · 2022–2026",
+        "Sieben ausgewählte Projekte zwischen Schutzbau und Stadtbaustein — entworfen an der TU Wien, 2020–2026.",
+      meta: "7 Projekte · Wien · 2020–2026",
       scroll: "Scrollen",
     },
     index: { label: "Projekte", view: "Projekt ansehen" },
@@ -36,14 +54,32 @@ export const dictionaries = {
   },
   en: {
     name: "Anastasia Prozorovska",
+    seo: {
+      title: "Anastasia Prozorovska — Architecture Portfolio",
+      template: "%s — Anastasia Prozorovska",
+      description:
+        "Architecture portfolio of Anastasia Prozorovska. Seven selected projects designed at TU Wien, 2020–2026.",
+      keywords: [
+        "architecture portfolio",
+        "Anastasia Prozorovska",
+        "architect Vienna",
+        "TU Wien architecture",
+        "adaptive reuse",
+        "conversion",
+        "student architecture projects",
+      ],
+      ogAlt: "Architecture portfolio of Anastasia Prozorovska",
+      jobTitle: "Architect",
+      locale: "en_GB",
+    },
     nav: { projects: "Projects", contact: "Contact" },
     hero: {
       kicker: "Architecture Portfolio",
       line1: "Anastasia",
       line2: "Prozorovska",
       blurb:
-        "Five selected projects, from hurricane shelter to urban landmark — designed at TU Wien, 2022–2026.",
-      meta: "5 Projects · Vienna · 2022–2026",
+        "Seven selected projects, from hurricane shelter to urban landmark — designed at TU Wien, 2020–2026.",
+      meta: "7 Projects · Vienna · 2020–2026",
       scroll: "Scroll",
     },
     index: { label: "Projects", view: "View project" },
@@ -74,7 +110,7 @@ export function getDictionary(lang: Lang): Dictionary {
 }
 
 export const contact = {
-  email: "prozorovskaya21@gmail.com",
+  email: "prozorovska.anastasia@gmail.com",
   linkedin:
     "https://www.linkedin.com/in/anastasia-prozorovska-045832383",
 };

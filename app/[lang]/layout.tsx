@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { getDictionary, langs } from "@/lib/dictionaries";
+import { absolute, siteUrl } from "@/lib/site";
 import type { Lang } from "@/lib/projects";
 import "../globals.css";
 
@@ -37,16 +38,37 @@ export async function generateMetadata({
   params: Promise<{ lang: Lang }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  const isDe = lang === "de";
+  const { seo, name } = getDictionary(lang);
+
   return {
-    metadataBase: new URL("https://anastasia-portfolio.vercel.app"),
-    title: {
-      default: "Anastasia Prozorovska — Architektur-Portfolio",
-      template: "%s — Anastasia Prozorovska",
+    metadataBase: new URL(siteUrl),
+    title: { default: seo.title, template: seo.template },
+    description: seo.description,
+    keywords: [...seo.keywords],
+    authors: [{ name, url: siteUrl }],
+    creator: name,
+    publisher: name,
+    openGraph: {
+      type: "website",
+      siteName: seo.title,
+      locale: seo.locale,
+      title: seo.title,
+      description: seo.description,
+      url: absolute(`/${lang}`),
+      images: [{ url: "/og/home.jpg", width: 1200, height: 630, alt: seo.ogAlt }],
     },
-    description: isDe
-      ? "Architektur-Portfolio von Anastasia Prozorovska. Fünf ausgewählte Projekte, entworfen an der TU Wien, 2022–2026."
-      : "Architecture portfolio of Anastasia Prozorovska. Five selected projects designed at TU Wien, 2022–2026.",
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+      images: ["/og/home.jpg"],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    },
+    formatDetection: { telephone: false },
   };
 }
 

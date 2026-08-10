@@ -18,7 +18,7 @@ export function ProjectIndex({
       <Reveal>
         <div className="flex items-baseline justify-between border-b border-line pb-4">
           <h2 className="meta">{dict.index.label}</h2>
-          <span className="meta">(05)</span>
+          <span className="meta">({String(projects.length).padStart(2, "0")})</span>
         </div>
       </Reveal>
 

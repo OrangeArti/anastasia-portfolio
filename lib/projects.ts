@@ -199,6 +199,73 @@ export const projects: Project[] = [
       { src: "/projects/toyen-fair/plate-4.jpg", width: 2200, height: 1555 },
     ],
   },
+  {
+    slug: "bruecke",
+    num: "06",
+    title: "Brücke",
+    course: { de: "Studio Wohnbau", en: "Housing Design Studio" },
+    year: "2021",
+    location: { de: "Handelskai, Wien", en: "Handelskai, Vienna" },
+    program: { de: "Wohnbau am Donauufer", en: "Housing on the Danube bank" },
+    cover: { src: "/projects/bruecke/cover.jpg", width: 1355, height: 1500 },
+    coverAlt: {
+      de: "Axonometrie des Wohnbaus am Donauufer",
+      en: "Axonometric view of the housing block on the Danube bank",
+    },
+    paragraphs: [
+      {
+        de: "Das Konzept dieses Wohnbaus versteht sich als städtebauliche Brücke, die das Donauufer räumlich und funktional mit der Stadt verknüpft. Um den urbanen Charakter zu stärken, ist das Erdgeschoss als belebte Quartiersstraße konzipiert, die sämtliche Infrastrukturen der alltäglichen Nahversorgung integriert.",
+        en: "The concept of this housing project understands itself as an urban bridge, linking the Danube bank to the city both spatially and functionally. To strengthen its urban character, the ground floor is conceived as a lively neighbourhood street that integrates all the infrastructure of everyday local supply.",
+      },
+      {
+        de: "Die Wohnebenen zeichnen sich durch ein hohes Maß an Freiraumqualität aus: Das erste Obergeschoss ist als geschützter, gemeinschaftlicher Innenhof ausgebildet, während großzügige Dachterrassen den Bewohnern als Begegnungszonen mit weitreichenden Ausblicken dienen.",
+        en: "The residential levels are distinguished by a high quality of open space: the first floor is formed as a sheltered communal courtyard, while generous roof terraces serve the residents as meeting zones with far-reaching views.",
+      },
+      {
+        de: "Das heterogene Raumprogramm bietet eine große typologische Vielfalt — von Maisonetten bis hin zu Geschosswohnungen. Ergänzt werden die Grundrisse durch private Freiräume wie Gärten oder durchgehende Terrassenbänder, die sich über die gesamte Wohnungslänge erstrecken. Diese Bandbreite an Wohnformen fördert gezielt eine soziale Durchmischung und das Zusammenleben unterschiedlichster Bewohnergruppen.",
+        en: "The heterogeneous programme offers great typological variety — from maisonettes through to single-storey apartments. The floor plans are complemented by private open spaces such as gardens or continuous terrace bands running the full length of the dwelling. This range of housing forms deliberately encourages a social mix and the coexistence of very different groups of residents.",
+      },
+    ],
+    plates: [
+      { src: "/projects/bruecke/plate-2.jpg", width: 2200, height: 1556 },
+      { src: "/projects/bruecke/plate-3.jpg", width: 2200, height: 1556 },
+      { src: "/projects/bruecke/plate-4.jpg", width: 2200, height: 1556 },
+      { src: "/projects/bruecke/plate-5.jpg", width: 2200, height: 1556 },
+    ],
+  },
+  {
+    slug: "halle-64",
+    num: "07",
+    title: "Halle 64",
+    course: { de: "Studio Hochbau", en: "Building Construction Studio" },
+    year: "2020",
+    location: { de: "Wien", en: "Vienna" },
+    program: { de: "Stützenfreie Halle", en: "Column-free hall" },
+    cover: { src: "/projects/halle-64/cover.jpg", width: 1380, height: 653 },
+    coverAlt: {
+      de: "Modellfoto der Halle 64 von außen",
+      en: "Model photograph of Halle 64 from the outside",
+    },
+    paragraphs: [
+      {
+        de: "Der Entwurf versteht sich als zeitgemäße Neuinterpretation der Gestaltungsprinzipien von Max Bill. Durch den Einsatz moderner Konstruktionsmethoden adaptiert das Konzept dessen charakteristische formale Klarheit und Leichtigkeit ebenso wie das zugrundeliegende 5 × 5 Meter Achsraster und die spezifischen Raumhöhen.",
+        en: "The design understands itself as a contemporary reinterpretation of Max Bill's design principles. Through the use of modern construction methods, the concept adapts his characteristic formal clarity and lightness, along with the underlying 5 × 5 metre axial grid and its specific room heights.",
+      },
+      {
+        de: "Das räumliche Zentrum bildet eine stützenfreie, 15 × 30 Meter messende Halle. Diese Disposition garantiert eine maximale Nutzungsflexibilität für vielfältige Bespielungen, von Ausstellungen bis hin zu Sportevents. Die enorme Spannweite von 15 Metern wird dabei durch leistungsfähige Fachwerkträger überbrückt.",
+        en: "The spatial centre is formed by a column-free hall measuring 15 × 30 metres. This arrangement guarantees maximum flexibility of use for a wide range of programmes, from exhibitions to sporting events. The enormous span of 15 metres is bridged by high-performance truss girders.",
+      },
+      {
+        de: "Ein zentrales architektonisches Motiv ist die nach außen verlagerte Primärstruktur: Das Tragwerk, die Fügungen und sämtliche konstruktiven Details werden bewusst ablesbar gemacht und ästhetisch inszeniert. Vorgehängte, elementierte Wandscheiben aus Eternit gewährleisten eine effiziente Montage und unterstreichen den seriellen, modularen Charakter des Gebäudes.",
+        en: "A central architectural motif is the primary structure displaced to the outside: the load-bearing structure, the joints and all constructive details are deliberately made legible and staged aesthetically. Prefabricated Eternit wall panels, hung in front of the structure, ensure efficient assembly and underline the serial, modular character of the building.",
+      },
+    ],
+    plates: [
+      { src: "/projects/halle-64/plate-2.jpg", width: 1380, height: 1370 },
+      { src: "/projects/halle-64/plate-3.jpg", width: 1420, height: 1290 },
+      { src: "/projects/halle-64/plate-4.jpg", width: 2200, height: 1556 },
+    ],
+  },
 ];
 
 export function getProject(slug: string) {

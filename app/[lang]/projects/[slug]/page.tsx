@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { getDictionary, langs } from "@/lib/dictionaries";
 import { getProject, projects } from "@/lib/projects";
+import { absolute, alternates, siteUrl, truncate } from "@/lib/site";
 import type { Lang } from "@/lib/projects";
 
 export const dynamicParams = false;
@@ -23,10 +25,35 @@ export async function generateMetadata({
   const { lang, slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
+
+  const { seo, name } = getDictionary(lang);
+  const title = `${project.title} — ${project.program[lang]}`;
+  const description = truncate(project.paragraphs[0][lang]);
+  const image = `/og/${project.slug}.jpg`;
+  // openGraph.title bypasses the title template, so spell the full name out.
+  const socialTitle = `${title} — ${name}`;
+
   return {
-    title: `${project.num} ${project.title}`,
-    description: project.paragraphs[0][lang].slice(0, 160),
-    openGraph: { images: [project.cover.src] },
+    title,
+    description,
+    alternates: alternates(lang, `/projects/${project.slug}`),
+    openGraph: {
+      type: "article",
+      siteName: seo.title,
+      locale: seo.locale,
+      title: socialTitle,
+      description,
+      url: absolute(`/${lang}/projects/${project.slug}`),
+      images: [
+        { url: image, width: 1200, height: 630, alt: project.coverAlt[lang] },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description,
+      images: [image],
+    },
   };
 }
 
@@ -53,8 +80,50 @@ export default async function ProjectPage({
     { label: dict.project.year, value: project.year },
   ];
 
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": absolute(`/${lang}/projects/${project.slug}#work`),
+        name: project.title,
+        headline: `${project.title} — ${project.program[lang]}`,
+        description: truncate(intro[lang]),
+        url: absolute(`/${lang}/projects/${project.slug}`),
+        inLanguage: lang,
+        dateCreated: project.year,
+        genre: project.program[lang],
+        locationCreated: { "@type": "Place", name: project.location[lang] },
+        creator: { "@id": `${siteUrl}/#person` },
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        image: [project.cover, ...project.plates].map((img) =>
+          absolute(img.src),
+        ),
+        thumbnailUrl: absolute(`/og/${project.slug}.jpg`),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: dict.index.label,
+            item: absolute(`/${lang}`),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: project.title,
+            item: absolute(`/${lang}/projects/${project.slug}`),
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <article className="mx-auto max-w-[1500px] px-5 pt-28 md:px-10 md:pt-44">
+      <JsonLd data={graph} />
       {/* head */}
       <Reveal>
         <p className="meta">
@@ -64,7 +133,7 @@ export default async function ProjectPage({
           <span className="mx-3" aria-hidden>
             —
           </span>
-          {project.num} / 05
+          {project.num} / {String(projects.length).padStart(2, "0")}
         </p>
         <h1 className="mt-6 font-serif text-[17vw] leading-[0.95] tracking-[-0.02em] sm:text-[12vw] lg:text-[9rem]">
           {project.title}
